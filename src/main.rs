@@ -1,4 +1,5 @@
 mod day1;
+mod day2;
 #[allow(dead_code)]
 mod util;
 
@@ -54,6 +55,7 @@ fn run(day: i32, time: bool) {
     let start = Instant::now();
     match day {
         1 => day1::main(),
+        2 => day2::main(),
         other => {
             println!("Day {} not yet implemented 😅", other)
         }
