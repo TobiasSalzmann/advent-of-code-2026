@@ -1,5 +1,6 @@
 mod day1;
 mod day2;
+mod day3;
 #[allow(dead_code)]
 mod util;
 
@@ -16,7 +17,7 @@ use clap::{Parser, arg};
 #[command(author, version, about, long_about = None)]
 struct Args {
     /// Day to run
-    #[arg(value_parser = clap::value_parser!(i32).range(0..=25))]
+    #[arg(value_parser = clap::value_parser!(i32).range(0..=25), env)]
     day: i32,
 
     /// Use test file instead (resources/day<day>.test.txt)
@@ -56,6 +57,7 @@ fn run(day: i32, time: bool) {
     match day {
         1 => day1::main(),
         2 => day2::main(),
+        3 => day3::main(),
         other => {
             println!("Day {} not yet implemented 😅", other)
         }
