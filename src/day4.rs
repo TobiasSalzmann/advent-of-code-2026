@@ -1,9 +1,7 @@
 use crate::util::AdventHelper;
-#[allow(unused_imports)]
 use itertools::Itertools;
 
 
-#[allow(unused_variables)]
 pub fn main() {
     let advent = AdventHelper::from_file_name(file!());
     let codes = advent.parse_grid();
