@@ -2,7 +2,8 @@ use std::collections::HashSet;
 use std::str::FromStr;
 use crate::util::AdventHelper;
 use itertools::Itertools;
-
+use lib_advent_macro::ParseFromStr;
+use prse::Parse;
 
 pub fn main() {
     let advent = AdventHelper::from_file_name(file!());
@@ -62,27 +63,18 @@ fn apply(button: &Button, number: &u32) -> u32 {
     }
 }
 
+#[derive(Parse, ParseFromStr)]
 enum Button {
+    #[prse = "[{}->{}]"]
     Replace(u32, u32),
+    #[prse = "[*{}]"]
     Times(u32),
+    #[prse = "[{}]"]
     Append(u32),
+    #[prse = "[oct]"]
     Oct,
+    #[prse = "[bksp]"]
     Backspace,
+    #[prse = "[/{}]"]
     Div(u32)
-}
-
-impl FromStr for Button {
-    type Err = ();
-
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let s = s.strip_prefix("[").unwrap().strip_suffix("]").unwrap().clone();
-        match s {
-            "oct" => Ok(Button::Oct),
-            "bksp" => Ok(Button::Backspace),
-            _ if s.starts_with("*") => Ok(Button::Times(s.strip_prefix("*").unwrap().parse().unwrap())),
-            _ if s.starts_with("/") => Ok(Button::Div(s.strip_prefix("/").unwrap().parse().unwrap())),
-            _ if s.contains("->") => Ok(Button::Replace(s[0..1].parse().unwrap(), s[3..4].parse().unwrap())),
-            _ => Ok(Button::Append(s.parse().unwrap()))
-        }
-    }
 }
